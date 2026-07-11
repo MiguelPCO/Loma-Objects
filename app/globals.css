@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bone: #f2ebdd;
+  --sand: #c89b6d;
+  --walnut: #4a2d21;
+  --nose: #1c1815;
+  --travertine: #d8c5a6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 16% 10%, rgba(200, 155, 109, 0.18), transparent 28rem),
+    linear-gradient(180deg, #f2ebdd 0%, #eadfcd 42%, #f2ebdd 100%);
+  color: var(--nose);
+  font-family: Satoshi, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body::before {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  content: "";
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image:
+    linear-gradient(rgba(28, 24, 21, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 24, 21, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+::selection {
+  background: var(--nose);
+  color: var(--bone);
+}
+
+img {
+  max-width: 100%;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto max-w-[1480px] px-4 md:px-8;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .input-field {
+    @apply w-full rounded-none border border-nose/20 bg-bone/80 px-4 py-3 text-base text-nose outline-none transition placeholder:text-walnut/35 focus:border-nose focus:bg-bone;
+  }
+
+  .technical-row {
+    @apply grid gap-2 border-t border-nose/12 py-4 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-walnut/64 sm:grid-cols-[0.42fr_1fr];
+  }
+}
+
+.marquee-track {
+  animation: loma-marquee 34s linear infinite;
+}
+
+@keyframes loma-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
